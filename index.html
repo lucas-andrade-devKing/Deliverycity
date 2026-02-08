@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Família Lanche • Pedidos</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="Marca">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Família Lanche</h1>
+          <small>Pedidos rápidos, do jeitinho da casa</small>
+        </div>
+      </div>
+
+      <div class="search" role="search" aria-label="Busca no cardápio">
+        <span aria-hidden="true">🔎</span>
+        <input id="q" type="search" placeholder="Buscar burger, porção, bebida..." autocomplete="off"/>
+      </div>
+
+      <button class="btn" id="openCart" aria-label="Abrir carrinho">
+        🛒 <span>Carrrinho</span> <span class="badge" id="cartCount" aria-label="Itens no carrinho">0</span>
+      </button>
+    </div>
+
+    <nav class="chips" aria-label="Categorias">
+      <button class="chip active" data-cat="all">Todos</button>
+      <button class="chip" data-cat="Burgers">Burgers</button>
+      <button class="chip" data-cat="Hot-dog">Hot-dog</button>
+      <button class="chip" data-cat="Porções">Porções</button>
+      <button class="chip" data-cat="Bebidas">Bebidas</button>
+      <button class="chip" data-cat="Sobremesas">Sobremesas</button>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <section class="hero card pad">
+      <div class="hero-grid">
+        <div>
+          <h2 class="h2">Monte seu pedido</h2>
+          <p class="muted" style="margin:6px 0 0">Carrinho salva automaticamente. Finalize e envie no WhatsApp (com registro na planilha).</p>
+        </div>
+        <div class="hero-actions">
+          <span class="pill info">✅ MVP: Google Sheets</span>
+          <span class="pill warn">⏱️ Status ao vivo no painel</span>
+          <span class="pill ok">🔒 Payload validado</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="grid" aria-label="Lista de produtos"></section>
+  </main>
+
+  <!-- Drawer carrinho -->
+  <aside class="drawer" id="drawer" aria-label="Carrinho" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop" tabindex="-1"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Carrinho">
+      <div class="drawer-header">
+        <div>
+          <div class="h2">Seu carrinho</div>
+          <div class="muted" id="cartMeta">0 itens</div>
+        </div>
+        <button class="btn ghost" id="closeCart" aria-label="Fechar carrinho">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cartItems" class="cart-items" aria-label="Itens do carrinho"></div>
+        <div class="hr"></div>
+        <div class="cart-total">
+          <div class="muted">Total</div>
+          <div class="price" id="cartTotal">R$ 0,00</div>
+        </div>
+
+        <div class="drawer-actions">
+          <button class="btn" id="clearCart">Limpar</button>
+          <button class="btn primary" id="goCheckout">Finalizar</button>
+        </div>
+
+        <div class="hr"></div>
+
+        <section id="checkout" class="checkout" aria-label="Checkout" hidden>
+          <h3 style="margin:0 0 10px">Checkout</h3>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Telefone</span>
+              <input id="phone" inputmode="tel" placeholder="(xx) 9xxxx-xxxx" aria-label="Telefone do cliente" required/>
+              <small class="muted">Identificador do cliente (histórico no admin).</small>
+            </label>
+
+            <label class="field">
+              <span>Nome</span>
+              <input id="name" placeholder="Seu nome" aria-label="Nome do cliente" required/>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Tipo</span>
+              <select id="type" aria-label="Entrega ou retirada">
+                <option value="entrega">Entrega</option>
+                <option value="retirada">Retirada</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Pagamento</span>
+              <select id="pay" aria-label="Forma de pagamento">
+                <option value="dinheiro">Dinheiro</option>
+                <option value="pix">Pix</option>
+                <option value="cartao">Cartão</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field" id="addrWrap">
+            <span>Endereço (entrega)</span>
+            <textarea id="addr" rows="2" placeholder="Rua, número, bairro, referência" aria-label="Endereço do cliente"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Observações</span>
+            <textarea id="notes" rows="2" placeholder="Ex: sem cebola, ponto da carne..." aria-label="Observações do pedido"></textarea>
+            <small class="muted">Observações são sanitizadas (proteção XSS).</small>
+          </label>
+
+          <button class="btn primary" id="placeOrder">Enviar pedido</button>
+          <p class="muted" style="margin:10px 0 0">Após salvar na planilha, abriremos o WhatsApp com a mensagem pronta.</p>
+        </section>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
